@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Stylish Website</title>
+  <style>
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; }
+
+    
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 70px;
+      background: linear-gradient(90deg, #ff6a00, #ee0979);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      transition: height 0.3s, box-shadow 0.3s;
+      z-index: 1000;
+    }
+
+
+    nav.scrolled {
+      height: 55px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+   
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+  
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+    }
+
+    
+    nav a.active {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+   
+    section {
+      height: 100vh;
+      padding: 100px 20px 20px;
+      text-align: center;
+    }
+
+    section h1 {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    section p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+   
+    #home { background: #f8f9fa; }
+    #about { background: #e9ecef; }
+    #services { background: #dee2e6; }
+    #contact { background: #ced4da; }
+  </style>
+</head>
+<body>
+
+ 
+  <nav id="navbar">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+ 
+  <section id="home">
+    <h1>🏠 Home</h1>
+    <p>Hello, I am <b>Bhawika</b>. Welcome to my personal website! Here you can learn more about me, my skills, and how to contact me.</p>
+  </section>
+
+  <section id="about">
+    <h1>ℹ️ About Me</h1>
+    <p>I am currently pursuing a <b>Bachelor of Technology in Computer Science Engineering</b> with a specialization in <b>Artificial Intelligence and Machine Learning</b>.  
+    I am passionate about coding, web development, and creating projects that solve real-world problems.</p>
+  </section>
+
+  <section id="services">
+    <h1>💼 My Skills & Services</h1>
+    <p>✔ Web Development (HTML, CSS, JavaScript)<br>
+       ✔ Java Programming & GUI (Swing)<br>
+       ✔ Data Structures & Algorithms<br>
+       ✔ Artificial Intelligence & Machine Learning<br>
+       ✔ Academic Projects (Women Safety App, Virtual Outfit Maker)</p>
+  </section>
+
+  <section id="contact">
+    <h1>📞 Contact Me</h1>
+    <p>Email: <b>bhawika343@gmail.com</b><br>
+       Phone: <b>+91-9729543437</b><br>
+       Location: <b>India</b></p>
+  </section>
+
+  <script>
+    const nav = document.getElementById("navbar");
+    const links = document.querySelectorAll("nav a");
+
+  
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 20) {
+        nav.classList.add("scrolled");
+      } else {
+        nav.classList.remove("scrolled");
+      }
+    });
+
+   
+    links.forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.querySelector(link.getAttribute("href"))
+          .scrollIntoView({ behavior: "smooth" });
+
+        
+        links.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
